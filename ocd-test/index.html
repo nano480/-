@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>强迫程度测试 - 测测你的强迫症指数</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 开始页面 -->
+        <div class="page start-page active" id="startPage">
+            <div class="start-content">
+                <div class="emoji-float">🧐</div>
+                <h1 class="title">强迫程度测试</h1>
+                <p class="subtitle">测测你的强迫症指数有多高</p>
+                <div class="intro-card">
+                    <p>生活中你是否经常：</p>
+                    <ul>
+                        <li>📱 手机APP图标必须按颜色分类排列</li>
+                        <li>📐 桌上的东西必须摆得整整齐齐</li>
+                        <li>🔄 反复检查门锁了没有</li>
+                        <li>🧼 总觉得手洗不干净</li>
+                        <li>📝 列表必须完整，有未读消息红点就难受</li>
+                    </ul>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <span>开始测试</span>
+                    <div class="btn-ripple"></div>
+                </button>
+                <p class="tips">共 15 道题 · 约需 2 分钟</p>
+            </div>
+        </div>
+
+        <!-- 答题页面 -->
+        <div class="page quiz-page" id="quizPage">
+            <div class="quiz-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="question-count">
+                    <span id="currentQ">1</span> / <span id="totalQ">15</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h2 class="question-text" id="questionText">加载中...</h2>
+                <div class="options-container" id="optionsContainer">
+                    <!-- 选项动态生成 -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="prev-btn" id="prevBtn" onclick="prevQuestion()" disabled>
+                    ← 上一题
+                </button>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                    下一题 →
+                </button>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="page result-page" id="resultPage">
+            <div class="result-content">
+                <div class="result-emoji" id="resultEmoji">🎉</div>
+                <h2 class="result-title" id="resultTitle">测试完成</h2>
+                <div class="score-ring">
+                    <svg class="ring" viewBox="0 0 120 120">
+                        <circle class="ring-bg" cx="60" cy="60" r="54" fill="none" stroke-width="8"/>
+                        <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54" fill="none" stroke-width="8"
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292"/>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-number" id="scoreNumber">0</span>
+                        <span class="score-label">分</span>
+                    </div>
+                </div>
+                <p class="result-level" id="resultLevel">强迫程度：轻微</p>
+                <div class="result-desc" id="resultDesc">
+                    <!-- 结果描述 -->
+                </div>
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">完全符合</span>
+                        <span class="stat-value" id="alwaysCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">经常</span>
+                        <span class="stat-value" id="oftenCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">偶尔</span>
+                        <span class="stat-value" id="sometimesCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">完全不符</span>
+                        <span class="stat-value" id="neverCount">0</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="restart-btn" onclick="restartQuiz()">再测一次</button>
+                    <button class="share-btn" onclick="shareResult()">分享结果</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 装饰元素 -->
+    <div class="decoration deco-1"></div>
+    <div class="decoration deco-2"></div>
+    <div class="decoration deco-3"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
